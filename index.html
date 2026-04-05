@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hugify — feel the vibe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background layer -->
+  <div id="bg-container">
+    <div class="bg-slide active" id="bg-0"></div>
+    <div class="bg-slide" id="bg-1"></div>
+    <div class="bg-slide" id="bg-2"></div>
+    <div class="grain-overlay"></div>
+    <div class="color-tint" id="color-tint"></div>
+  </div>
+
+  <!-- Main UI -->
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="glass-header">
+      <div class="logo">
+        <span class="logo-h">h</span>ugify
+      </div>
+      <p class="tagline">your music, visualised</p>
+    </header>
+
+    <!-- Search -->
+    <div class="search-zone">
+      <div class="glass-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="search a song, artist, or feeling..."
+          autocomplete="off"
+        />
+        <div class="search-spinner" id="search-spinner"></div>
+      </div>
+
+      <!-- Search Results -->
+      <div class="search-results glass-panel hidden" id="search-results"></div>
+    </div>
+
+    <!-- Player -->
+    <div class="player-zone" id="player-zone">
+
+      <!-- Now Playing Info -->
+      <div class="now-playing glass-panel" id="now-playing-panel">
+        <div class="album-art-wrap">
+          <img id="album-art" src="" alt="album art" />
+          <div class="album-glow" id="album-glow"></div>
+        </div>
+        <div class="track-info">
+          <p class="track-label">NOW PLAYING</p>
+          <h1 class="track-name" id="track-name">—</h1>
+          <p class="track-artist" id="track-artist">search something beautiful</p>
+          <p class="track-album" id="track-album"></p>
+          <div class="track-divider"></div>
+          <div class="vibe-tag" id="vibe-tag"></div>
+          <p class="mood-text" id="mood-text"></p>
+        </div>
+      </div>
+
+      <!-- YouTube Player (hidden iframe) -->
+      <div class="yt-wrap glass-panel" id="yt-wrap">
+        <div class="yt-label">▶ playing via youtube</div>
+        <div id="yt-player-container">
+          <iframe
+            id="yt-iframe"
+            src=""
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Audio features bar -->
+      <div class="features-panel glass-panel hidden" id="features-panel">
+        <p class="features-title">SONG DNA</p>
+        <div class="features-grid" id="features-grid"></div>
+      </div>
+
+    </div>
+
+    <!-- Image strip -->
+    <div class="image-strip" id="image-strip"></div>
+
+    <!-- Vibe status -->
+    <div class="vibe-status glass-chip hidden" id="vibe-status">
+      <div class="pulse-dot"></div>
+      <span id="vibe-status-text">analysing vibe...</span>
+    </div>
+
+    <!-- Photographer credit -->
+    <div class="photo-credit" id="photo-credit"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
